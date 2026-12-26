@@ -1,4 +1,4 @@
-/* Near-black cards with the logo's greens. */
+/* Bold cards on near-black, white and orange. */
 :root {
   --bg: #0b0b0d;
   --card: #18181b;
@@ -6,12 +6,12 @@
   --line: #2f2f36;
   --ink: #f4f1ea;
   --muted: #a3a3a8;
-  --accent: #7fd69a;
-  --accent-soft: #b9e6bd;
-  --cream: #dcefdc;
-  --green: #7fd69a;
+  --accent: #f2541b;
+  --accent-soft: #ff9a6e;
+  --cream: #ede6d6;
+  --green: #6fd943;
   --on-light: #16161a;
-  --on-accent: #0c211d;
+  --on-accent: #fff;
   --radius: 24px;
   --page: 1160px;
   --gutter: max(20px, calc((100vw - var(--page)) / 2 + 20px));
@@ -222,7 +222,7 @@ main > section.band {
   background: var(--accent);
   transition: transform 0.2s var(--ease), background 0.2s;
 }
-.btn:hover { color: var(--on-accent); transform: translateY(-2px); background: #a5e6b6; }
+.btn:hover { color: var(--on-accent); transform: translateY(-2px); background: #ff6a33; }
 .btn.ghost { background: rgb(255 255 255 / 0.04); border: 1px solid var(--line); color: var(--ink); }
 .btn.ghost:hover { border-color: #4a4a52; background: rgb(255 255 255 / 0.06); }
 
@@ -259,7 +259,7 @@ main > section.band {
   cursor: pointer;
   transition: background 0.2s;
 }
-.install button:hover { background: #a5e6b6; }
+.install button:hover { background: #ff6a33; }
 
 .hero-text { position: relative; z-index: 1; }
 .hero-art { position: relative; display: grid; gap: 10px; animation: fade 1.2s 0.1s both; }
@@ -499,7 +499,7 @@ main > section.band {
   margin-bottom: 12px;
 }
 .flow strong { display: block; font-size: 1.05rem; }
-.flow span { display: block; font-size: 0.93rem; line-height: 1.45; margin-top: 6px; color: #38493f; }
+.flow span { display: block; font-size: 0.93rem; line-height: 1.45; margin-top: 6px; color: #45423c; }
 
 /* Your notes */
 

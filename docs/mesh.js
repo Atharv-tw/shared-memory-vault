@@ -13,9 +13,9 @@
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const pick = (list, r = Math.random) => list[Math.floor(r() * list.length)];
 
-  // Two colours only: white for what you know, green for what is moving.
+  // Two colours only: white for what you know, orange for what is moving.
   const WHITE = '244,241,234';
-  const ACCENT = '127,214,154';
+  const ACCENT = '242,84,27';
   const TAU = Math.PI * 2;
   const KINDS = {
     note: { rgb: WHITE, size: 4.2 },
