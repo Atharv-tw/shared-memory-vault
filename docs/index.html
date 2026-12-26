@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shared Memory Vault: one memory your agents share</title>
+  <meta name="description" content="A free skill that gives your coding agents one shared memory: your rules, decisions, goals and work log, in plain Markdown files on your computer.">
+  <meta property="og:title" content="Shared Memory Vault: one memory your agents share">
+  <meta property="og:description" content="Correct one agent, and every agent you connect can follow the rule. Free, open source, and all in plain Markdown files.">
+  <meta property="og:image" content="https://atharv-tw.github.io/shared-memory-vault/preview.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://atharv-tw.github.io/shared-memory-vault/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b0b0d">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="#top"><img src="logo.svg" alt="" width="32" height="32">Shared Memory Vault</a>
+  <nav aria-label="Sections">
+    <a href="#how">How it works</a>
+    <a href="#rules">Rules</a>
+    <a href="#notes">Your notes</a>
+    <a href="#agents">Agents</a>
+    <a href="#start">Install</a>
+    <a class="pill" href="https://github.com/Atharv-tw/shared-memory-vault">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="hero-in">
+    <div class="hero-text">
+      <p class="chip"><span class="live" aria-hidden="true"></span>Free and open source · Plain files on your computer</p>
+      <h1>One memory <span class="grad">your agents share.</span></h1>
+      <p class="lead">Correct one agent, and every agent you connect can follow the rule. This free skill keeps your rules, decisions, goals and finished work in one folder of Markdown notes, so a new session doesn't start from zero.</p>
+      <div class="ctas">
+        <a class="btn" href="#start">Install it</a>
+        <a class="btn ghost" href="https://github.com/Atharv-tw/shared-memory-vault">Read the source</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="brain-box">
+        <canvas id="brain" role="img" aria-label="A turning brain made of linked notes, projects and people, with four agents circling it and reading from it"></canvas>
+      </div>
+      <div class="hero-meta" aria-hidden="true">
+        <ul class="feed" id="feed">
+          <li><b style="color:rgb(127,214,154)">Claude Code</b> read <code>Rules.md</code></li>
+          <li><b style="color:rgb(244,241,234)">Codex</b> searched <code>projects/harbor</code></li>
+        </ul>
+        <ul class="legend">
+          <li style="--c:#f4f1ea">notes, people, rules</li>
+          <li style="--c:#7fd69a">projects, days, reviews</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="how-title">
+  <p class="kicker" data-reveal>How it works</p>
+  <h2 id="how-title" data-reveal>Set it up once. Then just work.</h2>
+  <ul class="cards four">
+    <li class="spot" data-reveal style="--i:0"><span class="num">01</span><h3>Say "Set up my Vault"</h3><p>Your agent asks six short questions about you, your goals and your projects. Skip any of them.</p></li>
+    <li class="spot" data-reveal style="--i:1"><span class="num">02</span><h3>It connects itself</h3><p>With your go-ahead, it adds a short note to your agent's own instructions, saying what your Vault is and where to find it.</p></li>
+    <li class="spot" data-reveal style="--i:2"><span class="num">03</span><h3>Work gets logged</h3><p>When a task is finished, a dated line goes into that project's note. You can switch this off for any project.</p></li>
+    <li class="spot" data-reveal style="--i:3"><span class="num">04</span><h3>New projects join in</h3><p>In a folder it doesn't know, your agent does the task, then offers to add the project. Say no and it won't ask again.</p></li>
+  </ul>
+  <pre class="term" data-type data-reveal aria-label="A shortened test session"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><span class="ln cmd"><span class="p">you</span>    minutes_left returns a negative number after sunset. Make it return 0 instead.</span>
+<span class="ln"><span class="o">agent</span>  Updated minutes_left in lantern.py to clamp negative values to 0.</span>
+<span class="ln">       This folder isn't in your Vault yet. Add it as "lantern" and log finished work there?</span>
+<span class="ln cmd"><span class="p">you</span>    Yes, add it.</span>
+<span class="ln"><span class="o">agent</span>  Added Lantern to your Vault.</span>
+<span class="ln"> </span>
+<span class="ln"><span class="h">entities/projects/lantern.md</span></span>
+<span class="ln">- 2026-12-26 — Updated `minutes_left` in `lantern.py` to return `0` instead of a negative number</span>
+<span class="ln">  after sunset (`max(0, sunset - now)`), verified for before, at, and after sunset.</span></pre>
+  <p class="fine" style="margin-top:12px">Shortened from a test session in Antigravity, with a made-up project.</p>
+</section>
+
+<section id="rules" class="band" aria-labelledby="rules-title">
+  <p class="kicker" data-reveal>Rules</p>
+  <h2 id="rules-title" data-reveal>Correct it once</h2>
+  <p class="sub" data-reveal>When you correct how an agent works, it offers to save the correction as a rule, for one project or for all of them. Nothing is saved until you agree.</p>
+  <div class="split">
+    <div class="chat spot" data-reveal aria-label="An example conversation">
+      <p class="label">For example</p>
+      <p class="me">The README says "color". Use British spelling in our docs.</p>
+      <div class="it">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <p>Fixed. Save as a rule for every project: "Use British spelling in our docs"?</p>
+        <p style="margin-top:10px">If you say yes, one line goes into <code>Rules.md</code>:</p>
+        <pre>- 2026-12-26 | everywhere | Use British
+  spelling in our docs.</pre>
+      </div>
+    </div>
+    <div class="points">
+      <div data-reveal style="--i:0"><h3>Your words, on one line</h3>
+      <p>Each rule has a date and a scope. You can read, edit or delete it in any text editor.</p></div>
+      <div data-reveal style="--i:1"><h3>New rules replace old ones</h3>
+      <p>If two rules conflict, the older one moves to a Replaced list with the date.</p></div>
+      <div data-reveal style="--i:2"><h3>One-off fixes stay one-off</h3>
+      <p>Agents are told to offer a rule only when the correction would apply again.</p></div>
+    </div>
+  </div>
+
+  <div class="request" data-reveal><b>The same request, in two new sessions</b>Create docs/themes.md, about 100 words, explaining how to pick a favorite color and how colors behave in gray mode.</div>
+  <div class="pair">
+    <div class="spot" data-reveal><h3>No rule saved</h3><p>Choose a <mark>color</mark> you enjoy and try it on a note you open often. Check that the text is easy to read against the background.</p><p>In <mark>gray</mark> mode, <mark>colors</mark> appear as shades of <mark>gray</mark>.</p></div>
+    <div class="spot on" data-reveal style="--i:1"><h3>Rule saved earlier</h3><p>Pick a <mark>favourite</mark> <mark>colour</mark> that stands out against the background. Try it on a short note, then check that you can read the text comfortably.</p><p><mark>Grey</mark> mode shows <mark>colours</mark> as shades of <mark>grey</mark>.</p></div>
+  </div>
+  <p class="fine">Excerpts from Codex test sessions. Nobody mentioned spelling in either one.</p>
+</section>
+
+<section id="notes" aria-labelledby="notes-title">
+  <p class="kicker" data-reveal>Your notes</p>
+  <h2 id="notes-title" data-reveal>Say what happened. It gets filed for you.</h2>
+  <p class="sub" data-reveal>Your Vault is one folder, <code>~/memory-vault</code> unless you choose another. Open it in <a href="https://obsidian.md">Obsidian</a> or any text editor.</p>
+
+  <div class="filing">
+    <div class="from spot" data-reveal>
+      <p class="label">What you say</p>
+      <p class="said">Fixed the crash when a note is empty.</p>
+      <p class="said">We're going with SQLite because there's no server to run.</p>
+      <p class="said">We've settled on dropping the Windows build.</p>
+      <p class="said">I want to add dark mode at some point.</p>
+    </div>
+    <div class="arrow" aria-hidden="true"><span></span></div>
+    <div class="to spot" data-reveal style="--i:2">
+      <p class="label">Where it goes in the project's note</p>
+      <ul class="tree">
+        <li><b>## Log</b><span>the crash fix, with today's date</span></li>
+        <li><b>## Decisions</b><span>SQLite, and why</span></li>
+        <li><b>### Needs a reason</b><span>dropping the Windows build, until you say why</span></li>
+        <li><b>## Goals</b><span>dark mode, still open</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <ul class="cards three">
+    <li class="spot" data-reveal style="--i:0"><h3>One note per project</h3><p>Its overview, decisions, goals and log live together in one file. People, courses or anything else you want to track work the same way.</p></li>
+    <li class="spot" data-reveal style="--i:1"><h3>Ask what you've forgotten</h3><p>Say "Review my Vault" for one page of quiet projects, untouched goals, decisions with no reason and broken links.</p></li>
+    <li class="spot" data-reveal style="--i:2"><h3>Bring what you have</h3><p>Point it at your <code>CLAUDE.md</code> or <code>AGENTS.md</code>. It suggests what to keep, and you choose. The original stays as it is.</p></li>
+  </ul>
+</section>
+
+<section id="agents" class="band" aria-labelledby="agents-title">
+  <p class="kicker" data-reveal>Agents</p>
+  <h2 id="agents-title" data-reveal>What works where</h2>
+  <p class="sub" data-reveal>Every agent reads the same folder. The optional logging check reminds an agent once if it changed files and logged nothing.</p>
+  <div class="table" data-reveal>
+    <table>
+      <tr><th scope="col">Agent</th><th scope="col">Shared memory</th><th scope="col">Logging check</th><th scope="col">Tested in live sessions</th></tr>
+      <tr><td>Codex</td><td>Yes</td><td>Yes</td><td>Yes, all of it except its approval screen for the logging check</td></tr>
+      <tr><td>OpenCode</td><td>Yes</td><td>No</td><td>Setup, rules, logging and new projects, with free hosted models</td></tr>
+      <tr><td>Antigravity (agy)</td><td>Yes</td><td>No</td><td>Rules, logging and new projects, but not setup</td></tr>
+      <tr><td>Claude Code</td><td>Built, not tested</td><td>Built, not tested</td><td>Not yet</td></tr>
+      <tr><td>Local models</td><td>Through an agent such as OpenCode</td><td>No</td><td>Not yet. Ollama's 4,096-token context was too small to start</td></tr>
+    </table>
+  </div>
+  <ul class="cards four">
+    <li class="spot" data-reveal style="--i:0"><span class="big">10 of 10</span><p>new Codex sessions followed a saved rule nobody mentioned. Without the rule, 0 of 3 did.</p></li>
+    <li class="spot" data-reveal style="--i:1"><span class="big">4 of 4</span><p>sessions in newly added projects logged their work, across Codex, OpenCode and Antigravity.</p></li>
+    <li class="spot" data-reveal style="--i:2"><span class="big">20 of 20</span><p>statements sorted into the right place in Codex, with no invented reasons.</p></li>
+    <li class="spot" data-reveal style="--i:3"><span class="big">9 of 11</span><p>sessions in a new project offered to add it. Both misses were small free models in OpenCode.</p></li>
+  </ul>
+  <p class="fine" style="margin-top:18px">Small tests by the author on 26 December 2026, on Linux, with made-up projects. The author's own Codex instructions were loaded too, so your results may differ.</p>
+</section>
+
+<section aria-labelledby="yours-title">
+  <p class="kicker" data-reveal>Yours</p>
+  <h2 id="yours-title" data-reveal>Your files, your call</h2>
+  <ul class="cards four">
+    <li class="spot" data-reveal style="--i:0"><h3>No account, no server</h3><p>The skill has no telemetry, and its script makes no network requests.</p></li>
+    <li class="spot" data-reveal style="--i:1"><h3>Your AI provider sees what's read</h3><p>When an agent opens a note, that text goes to its provider, like any other file.</p></li>
+    <li class="spot" data-reveal style="--i:2"><h3>Keep secrets out</h3><p>Agents are told never to save passwords or keys. Check the folder before you share it.</p></li>
+    <li class="spot" data-reveal style="--i:3"><h3>Open source</h3><p>MIT licensed. Read it, change it, or remove it. Your notes stay where they are.</p></li>
+  </ul>
+</section>
+
+<section id="start" aria-labelledby="start-title">
+  <p class="kicker" data-reveal>Install</p>
+  <h2 id="start-title" data-reveal>Three steps, one optional</h2>
+  <ol class="steps">
+    <li class="spot" data-reveal>
+      <h3>Add the skill</h3>
+      <p>Download it:</p>
+      <div class="install">
+        <code id="get">git clone https://github.com/Atharv-tw/shared-memory-vault.git</code>
+        <button type="button" data-copy="get">Copy</button>
+      </div>
+      <p>For Codex, OpenCode or Antigravity:</p>
+      <div class="install">
+        <code id="put">mkdir -p ~/.agents/skills &amp;&amp; cp -r shared-memory-vault/skills/shared-memory-vault ~/.agents/skills/</code>
+        <button type="button" data-copy="put">Copy</button>
+      </div>
+      <p>For Claude Code:</p>
+      <div class="install">
+        <code id="put-claude">mkdir -p ~/.claude/skills &amp;&amp; cp -r shared-memory-vault/skills/shared-memory-vault ~/.claude/skills/</code>
+        <button type="button" data-copy="put-claude">Copy</button>
+      </div>
+    </li>
+    <li class="spot" data-reveal>
+      <h3>Open a project and say "Set up my Vault"</h3>
+      <p>It asks these questions. Skip any or all of them.</p>
+      <table>
+        <tr><th scope="row">You</th><td>What should I call you? What do you do, or study?</td></tr>
+        <tr><th scope="row">Goals</th><td>What are you working towards right now?</td></tr>
+        <tr><th scope="row">Working style</th><td>How do you like agents to work with you?</td></tr>
+        <tr><th scope="row">Projects</th><td>Which ones should I remember?</td></tr>
+        <tr><th scope="row">Agents</th><td>Which ones do you use?</td></tr>
+      </table>
+    </li>
+    <li class="spot" data-reveal>
+      <h3>Optional: turn on the logging check</h3>
+      <p>For Codex and Claude Code. It needs Python 3.9 or later, and shows you each settings change before making it. The <a href="https://github.com/Atharv-tw/shared-memory-vault#turn-on-the-logging-check">README has the commands</a>.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="limits" aria-labelledby="limits-title">
+  <h2 id="limits-title" data-reveal>What it doesn't do</h2>
+  <ul data-reveal>
+    <li>It doesn't work in chat apps that can't edit files on your computer.</li>
+    <li>It doesn't sync. To use it on several machines, sync the folder or keep it in a private Git repository.</li>
+    <li>It can't force an agent to log. The agent still writes each entry, and smaller models follow the instructions less reliably.</li>
+    <li>It hasn't been tested on macOS or Windows. If you try it, <a href="https://github.com/Atharv-tw/shared-memory-vault/issues">tell me how it went</a>.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p><a href="https://github.com/Atharv-tw/shared-memory-vault">Source on GitHub</a> · <a href="https://github.com/Atharv-tw/shared-memory-vault/issues">Report a problem</a> · <a href="https://github.com/Atharv-tw/shared-memory-vault/blob/main/LICENSE">MIT license</a></p>
+  <p class="fine">Made by <a href="https://github.com/Atharv-tw">Atharv Tiwari</a>. Want a diary, daily planning and a phone app too? See <a href="https://github.com/Atharv-tw/vault-app">Vault</a>.</p>
+</footer>
+
+<script src="mesh.js" defer></script>
+<script src="site.js" defer></script>
+</body>
+</html>
