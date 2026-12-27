@@ -78,7 +78,7 @@ Don't put the Vault inside a skills folder. Updating or removing the skill could
 | Codex | Yes | Yes | Yes, except its approval screen for the logging check |
 | OpenCode | Yes | No | Setup, rules, logging and new projects, with free hosted models |
 | Antigravity (`agy`) | Yes | No | Rules, logging and new projects, but not setup |
-| Claude Code | Built | Built | Not yet |
+| Claude Code | Yes | Yes | Not yet |
 
 A local model needs to run inside an agent that can edit files, such as OpenCode with Ollama. That hasn't been tested. Ollama's 4,096-token context was too small for OpenCode to start a task, so raise the context length first.
 
