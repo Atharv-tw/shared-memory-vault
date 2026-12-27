@@ -47,7 +47,9 @@ If the Vault has no `Rules.md`, or its `AGENTS.md` has no `## Add a new project`
 
 ## Add Vault access and the logging check
 
-Startup instructions alone have two gaps: the Vault usually sits outside the project, so writes can be blocked or need approval, and an agent can forget to log. For Claude Code and Codex, `scripts/vault.py` closes both. It needs Python 3.9 or later. For another client, skip this section.
+Startup instructions alone have two gaps: the Vault usually sits outside the project, so writes can be blocked or need approval, and an agent can forget to log. For Claude Code and Codex, `scripts/vault.py` closes both. Turn it on by default when you connect either one, unless the user says no. It needs Python 3.9 or later; without it, say the check is off and finish the rest of setup. For another client, skip this section.
+
+It changes the user's agent settings, so they must know before it happens. Apply it only after they have replied to a message that says what it changes, as the onboarding message does. If they haven't been told yet, tell them and wait. If they say no, leave it off and don't ask again during setup. In a Vault that was set up without it, offer it and wait for a yes.
 
 1. Preview the change. Use this skill's absolute script path. Leave out `--project` for personal settings, which cover every mapped project, or pass the project root to limit it to one Claude Code project.
 
@@ -55,9 +57,9 @@ Startup instructions alone have two gaps: the Vault usually sits outside the pro
    python3 "<skill path>/scripts/vault.py" connect --vault "<Vault path>" --agent claude
    ```
 
-2. Explain what the preview does. It lets the agent edit files in the Vault without asking each time. It also runs a local check when a session starts and when the agent is about to finish. The check has no network access of its own, and it runs outside the agent's sandbox.
-3. Give the user the same command with `--apply` to run in their own terminal. Do not run it for them unless they ask you to after seeing the preview. It backs up each settings file it changes.
-4. For Codex, use `--agent codex` with personal settings. The user must then open Codex, run `/hooks`, and approve the two new entries. Until then Codex skips them. If the script says to add the Vault to `writable_roots` by hand, pass that on.
+2. Check that the preview changes only what the user was told about. It lets the agent edit files in the Vault without asking each time. It also runs a local check when a session starts and when the agent is about to finish. The check has no network access of its own, and it runs outside the agent's sandbox.
+3. Run the same command with `--apply`. It backs up each settings file it changes. Use the agent's normal approval flow. If the change is blocked or refused, don't work around it: give the user the command to run in their own terminal, and say the check is off until they do.
+4. For Codex, use `--agent codex` with personal settings. Run the script once for each agent, so one setup can cover both. The user must then open Codex, run `/hooks`, and approve the two new entries. Until then Codex skips them. If the script says to add the Vault to `writable_roots` by hand, pass that on.
 
 At the start of a session, the check tells the agent which project is mapped and shows the rules that apply, its five latest entries and its open goals. In a folder that isn't connected, it reminds the agent to offer to add it. It tells the user when a new rule has appeared. Before the agent finishes, if project files or the current commit changed and neither the project note nor today's daily note did, it asks once for an entry or a reason to skip it. It never asks for `on request` or unmapped projects.
 

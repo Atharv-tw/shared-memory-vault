@@ -68,6 +68,7 @@ It asks what to call you, what you do, your goals, how you like agents to work, 
 1. Creates your Vault at `~/memory-vault`, or in a folder you choose.
 2. Connects the current project. Finished work there is logged from then on.
 3. Adds a marked block to your agent's own instructions, explaining what your Vault is and where to find it. The rest of the file stays as it is. For Claude Code that file is `~/.claude/CLAUDE.md`.
+4. Turns on the [logging check](#the-logging-check) in Codex and Claude Code. It tells you first, and you can say "no logging check".
 
 Don't put the Vault inside a skills folder. Updating or removing the skill could delete your notes, and other agents wouldn't look there.
 
@@ -82,15 +83,19 @@ Don't put the Vault inside a skills folder. Updating or removing the skill could
 
 A local model needs to run inside an agent that can edit files, such as OpenCode with Ollama. That hasn't been tested. Ollama's 4,096-token context was too small for OpenCode to start a task, so raise the context length first.
 
-### Turn on the logging check
+### The logging check
 
-This is optional. It works with Codex and Claude Code, and needs Python 3.9 or later. It does three things:
+Setup turns this on by default in Codex and Claude Code. It needs Python 3.9 or later. It does three things:
 
 - Lets the agent write to the Vault folder without asking each time.
 - Shows each new session the rules that apply to it, and tells you when a new rule has appeared.
 - Asks the agent once if project files changed and nothing was logged.
 
-Run the command for your agent. It only shows you the settings change:
+**In Codex, open `/hooks` after setup and approve the two new entries.** They don't run until you do.
+
+It works by adding two hooks to your agent's settings, which are backed up first. The hooks run a small script on your computer, outside the agent's sandbox, when a session starts and before the agent finishes. The script makes no network requests.
+
+If you set up your Vault without it, or your agent wasn't allowed to change its settings, run the command for your agent. It only shows you the settings change:
 
 ```bash
 python3 ~/.agents/skills/shared-memory-vault/scripts/vault.py connect --vault ~/memory-vault --agent codex
@@ -100,9 +105,9 @@ python3 ~/.agents/skills/shared-memory-vault/scripts/vault.py connect --vault ~/
 python3 ~/.claude/skills/shared-memory-vault/scripts/vault.py connect --vault ~/memory-vault --agent claude
 ```
 
-If you're happy with it, run it again with `--apply` at the end. Each settings file it changes is backed up first. In Codex, open `/hooks` afterwards and approve the two new entries, or they won't run.
+If you're happy with it, run it again with `--apply` at the end.
 
-To remove it, use `disconnect` in place of `connect`. Your notes stay where they are.
+To turn it off, use `disconnect` in place of `connect`, also with `--apply`. Your notes stay where they are.
 
 ## What's in the Vault
 
