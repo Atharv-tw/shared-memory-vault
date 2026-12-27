@@ -15,4 +15,4 @@ For a new Vault, use [onboarding](references/onboarding.md). For an existing Vau
 
 ## First use
 
-Say “Set up my Vault.” The agent asks a few questions the user can skip, creates the notes, connects itself and the current project, and logs completed work there from then on. In a new project, the agent offers to add it after the first task. To save a correction, say “Remember that as a rule.” To see what has stalled, say “Review my Vault.” To try a custom type, say “Add a Course type and create a note for Intro to Ceramics.”
+Say “Set up my Vault.” The agent asks a few questions the user can skip, creates the notes, connects itself, the other agents they name and the current project, and logs completed work there from then on. In a new project, the agent offers to add it after the first task. To save a correction, say “Remember that as a rule.” To see what has stalled, say “Review my Vault.” To try a custom type, say “Add a Course type and create a note for Intro to Ceramics.”

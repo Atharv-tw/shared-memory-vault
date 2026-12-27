@@ -47,6 +47,8 @@ You need Claude Code, Codex, or another agent that supports [Agent Skills](https
 git clone https://github.com/Atharv-tw/shared-memory-vault.git
 ```
 
+Then add it to the agent you'll start with. Setup can copy it to your other agents.
+
 For Codex, OpenCode or Antigravity (`agy`):
 
 ```bash
@@ -68,6 +70,7 @@ It asks what to call you, what you do, your goals, how you like agents to work, 
 1. Creates your Vault at `~/memory-vault`, or in a folder you choose.
 2. Connects the current project. Finished work there is logged from then on.
 3. Adds a marked block to your agent's own instructions, explaining what your Vault is and where to find it. The rest of the file stays as it is. For Claude Code that file is `~/.claude/CLAUDE.md`.
+4. Does the same for each other agent you name, and copies the skill to it. If it isn't allowed to, it gives you the command to run.
 
 Don't put the Vault inside a skills folder. Updating or removing the skill could delete your notes, and other agents wouldn't look there.
 

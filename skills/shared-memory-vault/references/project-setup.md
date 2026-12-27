@@ -41,6 +41,21 @@ In every session where you work on files:
 <!-- shared-memory-vault:end -->
 ```
 
+## Copy the skill to the other agents
+
+The startup block covers daily use. Setup, imports, full reviews and the logging check need the skill itself, so give each agent you connect its own copy. Naming an agent to connect authorizes this copy.
+
+| Agent | Skill folder |
+| --- | --- |
+| Codex, OpenCode, Antigravity | `~/.agents/skills/shared-memory-vault` |
+| Claude Code | `shared-memory-vault` under `skills/` in its configured user directory (default `~/.claude`) |
+
+1. Copy this skill's whole folder, the one holding `SKILL.md`, to the folder for each agent the user named. Agents that share a folder need one copy. Skip an agent that can already load the skill from another folder, so it isn't listed twice. Copy only to agents the user named.
+2. If the target already exists, compare the two. Leave an identical copy alone. If they differ, say so and ask before replacing it.
+3. Compare the new copy with the original. If the write is blocked, don't work around it: give the user the copy command to run in their own terminal.
+
+For any other client, copy the skill only if you know where it loads skills from. Copies don't update themselves. When the user updates the skill, offer to update the other copies too.
+
 ## Update a Vault from an earlier version
 
 If the Vault has no `Rules.md`, or its `AGENTS.md` has no `## Add a new project` section, offer to update it. Add `Rules.md` from `assets/starter/` if missing, link it and a `## Reviews` heading in `Index.md`, add `## Goals` and `## Skipped folders` to `Profile.md`, keep every mapping's logging mode as it is, and bring the new sections of the starter `AGENTS.md` into the Vault's copy without losing the user's own changes. Leave existing notes as they are. If the logging check is connected, the user runs the `connect` command again to update it.
@@ -65,4 +80,4 @@ To undo it, use `disconnect` with the same options. To see what a folder matches
 
 ## Finish
 
-Verify the written block, path, and project note link. Tell the user which files were installed and which scopes or agents remain pending. Startup instructions apply when the client loads them in a new session with access to the same Vault. If supported and available, verify from a fresh session with a read-only prompt asking which project and logging mode are active. If the platform cannot edit its startup instructions, provide the filled block and the exact target file as a fallback. Never claim the client was connected until its startup instructions are in place.
+Verify the written block, path, and project note link. Tell the user which files were installed, where the skill was copied, and which scopes or agents remain pending. Startup instructions apply when the client loads them in a new session with access to the same Vault. If supported and available, verify from a fresh session with a read-only prompt asking which project and logging mode are active. If the platform cannot edit its startup instructions, provide the filled block and the exact target file as a fallback. Never claim the client was connected until its startup instructions are in place.
