@@ -377,6 +377,19 @@ main > section.band {
 .cards h3 { font-size: 1.1rem; margin-bottom: 8px; }
 .cards p { color: var(--muted); font-size: 0.96rem; line-height: 1.5; }
 
+/* Demo video */
+
+.demo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-top: 40px;
+  background: #070709;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
 /* Terminal */
 
 .term {
