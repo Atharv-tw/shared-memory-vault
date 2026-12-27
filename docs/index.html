@@ -153,7 +153,7 @@
 <section id="agents" class="band" aria-labelledby="agents-title">
   <p class="kicker" data-reveal>Agents</p>
   <h2 id="agents-title" data-reveal>What works where</h2>
-  <p class="sub" data-reveal>Every agent reads the same folder. The logging check reminds an agent once if it changed files and logged nothing.</p>
+  <p class="sub" data-reveal>Every agent reads the same folder. The optional logging check reminds an agent once if it changed files and logged nothing.</p>
   <div class="table" data-reveal>
     <table>
       <tr><th scope="col">Agent</th><th scope="col">Shared memory</th><th scope="col">Logging check</th><th scope="col">Tested in live sessions</th></tr>
@@ -186,7 +186,7 @@
 
 <section id="start" aria-labelledby="start-title">
   <p class="kicker" data-reveal>Install</p>
-  <h2 id="start-title" data-reveal>Three steps</h2>
+  <h2 id="start-title" data-reveal>Three steps, one optional</h2>
   <ol class="steps">
     <li class="spot" data-reveal>
       <h3>Add the skill</h3>
@@ -218,8 +218,8 @@
       </table>
     </li>
     <li class="spot" data-reveal>
-      <h3>In Codex, approve the logging check</h3>
-      <p>Setup turns it on in Codex and Claude Code, unless you say no. It needs Python 3.9 or later, and adds two hooks to your agent's settings. In Codex, open <code>/hooks</code> and approve both. The <a href="https://github.com/Atharv-tw/shared-memory-vault#the-logging-check">README explains what they do</a>.</p>
+      <h3>Optional: turn on the logging check</h3>
+      <p>For Codex and Claude Code. It needs Python 3.9 or later, and shows you each settings change before making it. The <a href="https://github.com/Atharv-tw/shared-memory-vault#turn-on-the-logging-check">README has the commands</a>.</p>
     </li>
   </ol>
 </section>

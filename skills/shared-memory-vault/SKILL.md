@@ -11,8 +11,8 @@ For a new Vault, use [onboarding](references/onboarding.md). For an existing Vau
 
 ## Logging check
 
-`scripts/vault.py` gives an agent write access to the Vault, shows it the user's rules when a session starts, and checks for a missed log entry before it finishes work in an automatic project. Setup turns it on by default for Claude Code and Codex. It changes the user's agent settings, so say what it changes and wait for their reply before applying it, and leave it off if they say no. See [project setup](references/project-setup.md).
+`scripts/vault.py` gives an agent write access to the Vault, shows it the user's rules when a session starts, and checks for a missed log entry before it finishes work in an automatic project. It changes the user's agent settings, so show its preview and let the user run the final command. See [project setup](references/project-setup.md).
 
 ## First use
 
-Say “Set up my Vault.” The agent asks a few questions the user can skip, creates the notes, connects itself and the current project, turns on the logging check in Claude Code or Codex unless they say no, and logs completed work there from then on. In a new project, the agent offers to add it after the first task. To save a correction, say “Remember that as a rule.” To see what has stalled, say “Review my Vault.” To try a custom type, say “Add a Course type and create a note for Intro to Ceramics.”
+Say “Set up my Vault.” The agent asks a few questions the user can skip, creates the notes, connects itself and the current project, and logs completed work there from then on. In a new project, the agent offers to add it after the first task. To save a correction, say “Remember that as a rule.” To see what has stalled, say “Review my Vault.” To try a custom type, say “Add a Course type and create a note for Intro to Ceramics.”
