@@ -2,7 +2,7 @@
 
 # Shared Memory Vault
 
-**One memory your agents share. [See the website](https://atharv-tw.github.io/shared-memory-vault/).**
+**One memory your agents share. [Get it free on Agensi](https://www.agensi.io/skills/vault-shared-agentic-memory)** or [see how it works](https://atharv-tw.github.io/shared-memory-vault/).
 
 A free skill that keeps your rules, decisions, goals and finished work in one folder of Markdown files. Your coding agents read it when they start work and add to it as they go. Correct one agent, and every agent you connect can follow the rule.
 
@@ -41,23 +41,11 @@ The next session follows it without being told, even when your request uses Amer
 
 ## Install
 
-You need Claude Code, Codex, or another agent that supports [Agent Skills](https://agentskills.io/specification) and can edit files.
+**[Get it free on Agensi](https://www.agensi.io/skills/vault-shared-agentic-memory)**, where it's listed as "Vault (shared agentic memory)". You need a free Agensi account, and an agent that supports MCP and can edit files.
 
-```bash
-git clone https://github.com/Atharv-tw/shared-memory-vault.git
-```
-
-For Codex, OpenCode or Antigravity (`agy`):
-
-```bash
-mkdir -p ~/.agents/skills && cp -r shared-memory-vault/skills/shared-memory-vault ~/.agents/skills/
-```
-
-For Claude Code:
-
-```bash
-mkdir -p ~/.claude/skills && cp -r shared-memory-vault/skills/shared-memory-vault ~/.claude/skills/
-```
+1. On that page, find "How to use" and copy the prompt.
+2. Paste it into your agent.
+3. Open the sign-in link your agent shows, sign in and choose Allow.
 
 Then open a project and tell your agent:
 
@@ -90,19 +78,25 @@ This is optional. It works with Codex and Claude Code, and needs Python 3.9 or l
 - Shows each new session the rules that apply to it, and tells you when a new rule has appeared.
 - Asks the agent once if project files changed and nothing was logged.
 
+The check runs a script from your computer, and Agensi doesn't save skill files there. So this part needs a copy from this repository, under its MIT license:
+
+```bash
+git clone https://github.com/Atharv-tw/shared-memory-vault.git ~/shared-memory-vault
+```
+
 Run the command for your agent. It only shows you the settings change:
 
 ```bash
-python3 ~/.agents/skills/shared-memory-vault/scripts/vault.py connect --vault ~/memory-vault --agent codex
+python3 ~/shared-memory-vault/skills/shared-memory-vault/scripts/vault.py connect --vault ~/memory-vault --agent codex
 ```
 
 ```bash
-python3 ~/.claude/skills/shared-memory-vault/scripts/vault.py connect --vault ~/memory-vault --agent claude
+python3 ~/shared-memory-vault/skills/shared-memory-vault/scripts/vault.py connect --vault ~/memory-vault --agent claude
 ```
 
 If you're happy with it, run it again with `--apply` at the end. Each settings file it changes is backed up first. In Codex, open `/hooks` afterwards and approve the two new entries, or they won't run.
 
-To remove it, use `disconnect` in place of `connect`. Your notes stay where they are.
+Keep the `~/shared-memory-vault` folder while the check is on, because it runs from there. To remove the check, use `disconnect` in place of `connect`. Your notes stay where they are.
 
 ## What's in the Vault
 
@@ -123,7 +117,7 @@ You can add your own types. "Create a Course type and add Intro to Ceramics" is 
 
 ## Privacy
 
-- Everything is plain files on your computer. There's no account, server or telemetry, and the script makes no network requests.
+- Everything is plain files on your computer. You need an Agensi account to get the skill, but the skill has no server or telemetry of its own, and its script makes no network requests.
 - When an agent reads a note, that text goes to the agent's AI provider, like any other file it opens.
 - The skill tells agents to keep passwords and keys out of the Vault. That's an instruction, not a guarantee, so check before you share the folder.
 - Agents follow `Rules.md` as instructions. Read it now and then, and delete any line you don't want.
@@ -131,7 +125,7 @@ You can add your own types. "Create a Course type and add Intro to Ceramics" is 
 
 ## What has been tested
 
-Tested on 26 December 2026 on Linux, with made-up projects:
+Tested on 26 December 2026 on Linux, with made-up projects and the skill files installed directly:
 
 | Test | Agents | Result |
 | --- | --- | --- |
@@ -146,7 +140,7 @@ Tested on 26 December 2026 on Linux, with made-up projects:
 
 These are small tests run by the author, whose own Codex instructions were also loaded. Your results may differ.
 
-**Not tested yet:** live sessions in Claude Code, macOS, and Windows. If you try one, please [open an issue](https://github.com/Atharv-tw/shared-memory-vault/issues) and say how it went.
+**Not tested yet:** getting the skill through Agensi, live sessions in Claude Code, macOS, and Windows. If you try one, please [leave a review on Agensi](https://www.agensi.io/skills/vault-shared-agentic-memory) and say how it went.
 
 **Known limits:** the logging check is a reminder, and the agent still writes the entry. Smaller models follow the instructions less reliably. If your agent doesn't offer to add a project, say "Add this project to my Vault." If two agents work on the same project at once, one agent's entry can satisfy the check for both.
 

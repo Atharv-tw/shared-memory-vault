@@ -28,7 +28,7 @@
     <a href="#notes">Your notes</a>
     <a href="#agents">Agents</a>
     <a href="#start">Install</a>
-    <a class="pill" href="https://github.com/Atharv-tw/shared-memory-vault">GitHub</a>
+    <a class="pill" href="https://www.agensi.io/skills/vault-shared-agentic-memory"><span class="wide">Get it on&nbsp;</span>Agensi</a>
   </nav>
 </header>
 
@@ -41,8 +41,8 @@
       <h1>One memory <span class="grad">your agents share.</span></h1>
       <p class="lead">Correct one agent, and every agent you connect can follow the rule. This free skill keeps your rules, decisions, goals and finished work in one folder of Markdown notes, so a new session doesn't start from zero.</p>
       <div class="ctas">
-        <a class="btn" href="#start">Install it</a>
-        <a class="btn ghost" href="https://github.com/Atharv-tw/shared-memory-vault">Read the source</a>
+        <a class="btn" href="https://www.agensi.io/skills/vault-shared-agentic-memory">Get it free on Agensi</a>
+        <a class="btn ghost" href="#how">See how it works</a>
       </div>
     </div>
     <div class="hero-art">
@@ -170,14 +170,14 @@
     <li class="spot" data-reveal style="--i:2"><span class="big">20 of 20</span><p>statements sorted into the right place in Codex, with no invented reasons.</p></li>
     <li class="spot" data-reveal style="--i:3"><span class="big">9 of 11</span><p>sessions in a new project offered to add it. Both misses were small free models in OpenCode.</p></li>
   </ul>
-  <p class="fine" style="margin-top:18px">Small tests by the author on 26 December 2026, on Linux, with made-up projects. The author's own Codex instructions were loaded too, so your results may differ.</p>
+  <p class="fine" style="margin-top:18px">Small tests by the author on 26 December 2026, on Linux, with made-up projects and the skill files installed directly, not through Agensi. The author's own Codex instructions were loaded too, so your results may differ.</p>
 </section>
 
 <section aria-labelledby="yours-title">
   <p class="kicker" data-reveal>Yours</p>
   <h2 id="yours-title" data-reveal>Your files, your call</h2>
   <ul class="cards four">
-    <li class="spot" data-reveal style="--i:0"><h3>No account, no server</h3><p>The skill has no telemetry, and its script makes no network requests.</p></li>
+    <li class="spot" data-reveal style="--i:0"><h3>No server of its own</h3><p>You need a free Agensi account to get the skill. The skill itself has no telemetry, and its script makes no network requests.</p></li>
     <li class="spot" data-reveal style="--i:1"><h3>Your AI provider sees what's read</h3><p>When an agent opens a note, that text goes to its provider, like any other file.</p></li>
     <li class="spot" data-reveal style="--i:2"><h3>Keep secrets out</h3><p>Agents are told never to save passwords or keys. Check the folder before you share it.</p></li>
     <li class="spot" data-reveal style="--i:3"><h3>Open source</h3><p>MIT licensed. Read it, change it, or remove it. Your notes stay where they are.</p></li>
@@ -189,22 +189,10 @@
   <h2 id="start-title" data-reveal>Three steps, one optional</h2>
   <ol class="steps">
     <li class="spot" data-reveal>
-      <h3>Add the skill</h3>
-      <p>Download it:</p>
-      <div class="install">
-        <code id="get">git clone https://github.com/Atharv-tw/shared-memory-vault.git</code>
-        <button type="button" data-copy="get">Copy</button>
-      </div>
-      <p>For Codex, OpenCode or Antigravity:</p>
-      <div class="install">
-        <code id="put">mkdir -p ~/.agents/skills &amp;&amp; cp -r shared-memory-vault/skills/shared-memory-vault ~/.agents/skills/</code>
-        <button type="button" data-copy="put">Copy</button>
-      </div>
-      <p>For Claude Code:</p>
-      <div class="install">
-        <code id="put-claude">mkdir -p ~/.claude/skills &amp;&amp; cp -r shared-memory-vault/skills/shared-memory-vault ~/.claude/skills/</code>
-        <button type="button" data-copy="put-claude">Copy</button>
-      </div>
+      <h3>Get it on Agensi</h3>
+      <p>It's free with an Agensi account, and listed there as <b>Vault (shared agentic memory)</b>.</p>
+      <p>On that page, find "How to use", copy the prompt and paste it into your agent. Then sign in and choose Allow.</p>
+      <p><a class="btn" href="https://www.agensi.io/skills/vault-shared-agentic-memory">Get it free on Agensi</a></p>
     </li>
     <li class="spot" data-reveal>
       <h3>Open a project and say "Set up my Vault"</h3>
@@ -219,7 +207,7 @@
     </li>
     <li class="spot" data-reveal>
       <h3>Optional: turn on the logging check</h3>
-      <p>For Codex and Claude Code. It needs Python 3.9 or later, and shows you each settings change before making it. The <a href="https://github.com/Atharv-tw/shared-memory-vault#turn-on-the-logging-check">README has the commands</a>.</p>
+      <p>For Codex and Claude Code. It needs Python 3.9 or later and one extra download, and shows you each settings change before making it. The <a href="https://github.com/Atharv-tw/shared-memory-vault#turn-on-the-logging-check">README has the commands</a>.</p>
     </li>
   </ol>
 </section>
@@ -230,15 +218,15 @@
     <li>It doesn't work in chat apps that can't edit files on your computer.</li>
     <li>It doesn't sync. To use it on several machines, sync the folder or keep it in a private Git repository.</li>
     <li>It can't force an agent to log. The agent still writes each entry, and smaller models follow the instructions less reliably.</li>
-    <li>It hasn't been tested on macOS or Windows. If you try it, <a href="https://github.com/Atharv-tw/shared-memory-vault/issues">tell me how it went</a>.</li>
+    <li>It hasn't been tested on macOS or Windows. If you try it, <a href="https://www.agensi.io/skills/vault-shared-agentic-memory">leave a review on Agensi</a>.</li>
   </ul>
 </section>
 
 </main>
 
 <footer>
-  <p><a href="https://github.com/Atharv-tw/shared-memory-vault">Source on GitHub</a> · <a href="https://github.com/Atharv-tw/shared-memory-vault/issues">Report a problem</a> · <a href="https://github.com/Atharv-tw/shared-memory-vault/blob/main/LICENSE">MIT license</a></p>
-  <p class="fine">Made by <a href="https://github.com/Atharv-tw">Atharv Tiwari</a>. Want a diary, daily planning and a phone app too? See <a href="https://github.com/Atharv-tw/vault-app">Vault</a>.</p>
+  <p><a href="https://www.agensi.io/skills/vault-shared-agentic-memory">Get it on Agensi</a> · <a href="https://github.com/Atharv-tw/shared-memory-vault">Source on GitHub</a> · <a href="https://github.com/Atharv-tw/shared-memory-vault/issues">Report a problem</a> · <a href="https://github.com/Atharv-tw/shared-memory-vault/blob/main/LICENSE">MIT license</a></p>
+  <p class="fine">Made by <a href="https://www.agensi.io/creators/atharv-tiwari">Atharv Tiwari</a>. Want a diary, daily planning and a phone app too? See <a href="https://github.com/Atharv-tw/vault-app">Vault</a>.</p>
 </footer>
 
 <script src="mesh.js" defer></script>
