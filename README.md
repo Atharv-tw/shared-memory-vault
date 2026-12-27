@@ -2,7 +2,7 @@
 
 # Shared Memory Vault
 
-**One memory your agents share. [See the website](https://atharv-tw.github.io/shared-memory-vault/).**
+**One memory your agents share. [See the website](https://atharv-tw.github.io/shared-memory-vault/) or [watch the demo](https://youtu.be/OZ3lWiKP3Gc).**
 
 A free skill that keeps your rules, decisions, goals and finished work in one folder of Markdown files. Your coding agents read it when they start work and add to it as they go. Correct one agent, and every agent you connect can follow the rule.
 
