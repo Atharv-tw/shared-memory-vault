@@ -58,7 +58,7 @@ For any other client, copy the skill only if you know where it loads skills from
 
 ## Update a Vault from an earlier version
 
-If the Vault has no `Rules.md`, or its `AGENTS.md` has no `## Add a new project` section, offer to update it. Add `Rules.md` from `assets/starter/` if missing, link it and a `## Reviews` heading in `Index.md`, add `## Goals` and `## Skipped folders` to `Profile.md`, keep every mapping's logging mode as it is, and bring the new sections of the starter `AGENTS.md` into the Vault's copy without losing the user's own changes. Leave existing notes as they are. If the logging check is connected, the user runs the `connect` command again to update it.
+If the Vault has no `Rules.md`, or its `AGENTS.md` has no `## Add a new project` or `## Keep facts traceable` section, offer to update it. Add `Rules.md` from `assets/starter/` if missing, link it and a `## Reviews` heading in `Index.md`, add `## Goals` and `## Skipped folders` to `Profile.md`, keep every mapping's logging mode as it is, and bring the new sections of the starter `AGENTS.md` into the Vault's copy without losing the user's own changes. Leave existing notes as they are: earlier facts and decisions stay valid without an ID, links or a `By:` name, and facts get an ID when they next change or a new decision relies on them. Never guess which facts an old decision used. If the logging check is connected, the user runs the `connect` command again to update it.
 
 ## Add Vault access and the logging check
 
@@ -74,7 +74,7 @@ Startup instructions alone have two gaps: the Vault usually sits outside the pro
 3. Give the user the same command with `--apply` to run in their own terminal. Do not run it for them unless they ask you to after seeing the preview. It backs up each settings file it changes.
 4. For Codex, use `--agent codex` with personal settings. The user must then open Codex, run `/hooks`, and approve the two new entries. Until then Codex skips them. If the script says to add the Vault to `writable_roots` by hand, pass that on.
 
-At the start of a session, the check tells the agent which project is mapped and shows the rules that apply, its five latest entries and its open goals. In a folder that isn't connected, it reminds the agent to offer to add it. It tells the user when a new rule has appeared. Before the agent finishes, if project files or the current commit changed and neither the project note nor today's daily note did, it asks once for an entry or a reason to skip it. It never asks for `on request` or unmapped projects.
+At the start of a session, the check tells the agent which project is mapped and shows the rules that apply, its five latest entries, its open goals and any facts in dispute. In a folder that isn't connected, it reminds the agent to offer to add it. It tells the user when a new rule has appeared. Before the agent finishes, if project files or the current commit changed and neither the project note nor today's daily note did, it asks once for an entry or a reason to skip it. It never asks for `on request` or unmapped projects.
 
 To undo it, use `disconnect` with the same options. To see what a folder matches, use `status --vault "<Vault path>" --project "<folder>"`.
 

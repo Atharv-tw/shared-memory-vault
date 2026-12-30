@@ -8,7 +8,7 @@ Use this when the user wants to bring what they already wrote in a `CLAUDE.md`, 
    | Kind | Test | Destination |
    | --- | --- | --- |
    | Rule | Tells an agent how to work, for this user, in more than one session | `Rules.md`, scoped to `everywhere` or one project |
-   | Fact | A stable fact about the user | `Profile.md` |
+   | Fact | A stable fact about the user or a project | `Profile.md` or the project note, under `## Facts` with an ID if it could change or a decision relies on it |
    | Decision | A settled choice about a project | Project note, `## Decisions` |
    | Goal | Something wanted later | Project note, `## Goals` |
    | Leave | Build commands, code layout, and anything only useful inside that repository | Stays in its file |

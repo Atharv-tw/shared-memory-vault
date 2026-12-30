@@ -2,6 +2,8 @@
 
 ## About me
 
+## Facts
+
 ## Goals
 
 ## Preferences
