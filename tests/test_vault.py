@@ -109,7 +109,43 @@ class Review(Base):
         (self.pv / "notes.md").write_text("`[a](no.md)`\n\n```\n[b](no.md)\n```\n[c](https://x.y) [d](#top) [e](my%20file.md) [f](<my file.md>)\n"); (self.pv / "my file.md").write_text("x"); self.assertNotIn("no.md", self.run_review()); self.assertNotIn("my file", self.run_review())
     def test_days_option(self): self.assertNotIn("Harbor: last entry", self.run_review("--days", "90"))
     def test_starter_is_clean(self):
-        import shutil; shutil.rmtree(self.pv); shutil.copytree(self.planted.STARTER, self.pv); o = self.run_review(); self.assertEqual(o.count("None."), 5, o)
+        import shutil; shutil.rmtree(self.pv); shutil.copytree(self.planted.STARTER, self.pv); o = self.run_review(); self.assertEqual(o.count("None."), 8, o)
+
+class Facts(Base):
+    F = "- F1 | 2026-12-28 | claude-code | Invoice 7 payment: $100"
+    def put(self, facts, decisions, note=None):
+        (note or self.note).write_text(f"# Harbor\n\n## Facts\n\n{facts}\n\n## Decisions\n\n{decisions}\n\n## Log\n\n- 2026-01-02 — Started.\n")
+    def check(self):
+        r = self.cli("check"); self.assertEqual(r.returncode, 0, r.stderr); return r.stdout
+    def count(self, disputes, recheck, broken):
+        o = self.check(); [self.assertIn(f"## {h} ({n})", o) for h, n in (("Facts in dispute", disputes), ("Decisions to recheck", recheck), ("Broken fact links", broken))]; return o
+    def test_100_decisions_on_a_corrected_payment(self):
+        old = "\n".join(f"- 2026-12-28 — Choice number {i}. Why: it fits. Based on: F1. By: codex" for i in range(100))
+        self.put(self.F + " (replaced by F2, 2026-12-30)\n- F2 | 2026-12-30 | codex | Invoice 7 payment: $60\n- F3 | 2026-12-30 | codex | Rent: $5",
+                 old + "\n- 2026-12-30 — New one. Why: x. Based on: F2. By: codex\n- 2026-12-30 — Other. Why: x. Based on: F3\n- 2026-12-30 — Taste. Why: I like it.")
+        before = self.note.read_bytes(); o = self.count(0, 100, 0); self.assertIn("$60\" (codex, 2026-12-30)", o); self.assertNotIn("New one", o); self.assertNotIn("Other", o)
+        self.assertIn("1 current decision can't be checked", o); self.assertEqual(before, self.note.read_bytes())
+    def test_dispute_is_one_item_and_flags_decisions(self):
+        self.put(self.F + " (disputed with F2, 2026-12-30)\n- F2 | 2026-12-30 | codex | Invoice 7 payment: $60 (disputed with F1, 2026-12-30)", "- 2026-12-28 — Cut costs. Why: x. Based on: F1. By: codex")
+        self.assertIn("is in dispute", self.count(1, 1, 0))
+        c = json.loads(self.hook("SessionStart", source="startup"))["hookSpecificOutput"]["additionalContext"]; self.assertIn("Facts in dispute", c); self.assertIn("$100", c); self.assertIn("$60", c)
+    def test_no_dispute_text_when_there_is_none(self):
+        self.put(self.F, ""); self.assertNotIn("dispute", self.hook("SessionStart", source="startup"))
+    def test_chain_and_recheck(self):
+        f = self.F + " (replaced by F2, 2026-12-29)\n- F2 | 2026-12-29 | codex | Payment: $60 (replaced by F3, 2026-12-30)\n- F3 | 2026-12-30 | codex | Payment: $55"
+        d = "- 2026-12-28 — Cut costs. Why: x. Based on: F1. By: codex"
+        self.put(f, d); self.assertIn("$55", self.count(0, 1, 0)); self.put(f, d + " (rechecked with F2, 2026-12-29)"); self.count(0, 1, 0)
+        self.put(f, d + " (rechecked with F3, 2026-12-30)"); self.count(0, 0, 0); self.put(f, d + " (replaced 2026-12-30)"); self.count(0, 0, 0)
+    def test_link_across_notes(self):
+        self.put(self.F + " (replaced by F2, 2026-12-30)\n- F2 | 2026-12-30 | codex | $60", ""); o = self.note.with_name("lantern.md"); self.put("", "- 2026-12-28 — Pause ads. Why: x. Based on: F1", o); self.count(0, 1, 0)
+    def test_broken_ids(self):
+        self.put(f"{self.F}\n{self.F}\n- F3 | yesterday | Payment\n- F4 | 2026-12-30 | codex | A (replaced by F9, 2026-12-30)\n- F5 | 2026-12-30 | codex | B (replaced by F6, 2026-12-30)\n- F6 | 2026-12-30 | codex | C (replaced by F5, 2026-12-30)", "- 2026-12-28 — X. Why: y. Based on: F77")
+        o = self.count(0, 0, 6)
+        for t in ("used twice", "can't read", "F9, which doesn't exist", "based on F77", "no current fact"): self.assertIn(t, o)
+    def test_earlier_notes_and_examples_still_work(self):
+        self.put("", "- 2026-12-28 — Use SQLite. Why: no server to run.\n\n```\n- 2026-12-28 — X. Based on: F99\n```"); self.count(0, 0, 0)
+    def test_starter_has_nothing_to_report(self):
+        import shutil; shutil.rmtree(self.v); shutil.copytree(SCRIPT.parents[1] / "assets/starter", self.v); self.count(0, 0, 0)
 
 class Match(Base):
     def test_most_specific_and_whole_components(self):
